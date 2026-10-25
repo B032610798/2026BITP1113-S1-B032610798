@@ -8,6 +8,7 @@ int main()
 	string cakeType; // define variable
 	int length, width, panArea = 0, bigSlice = 0, bigLength, bigWidth; // define variables
 	double smallPrice = 0.0, bigPrice = 0.0; // declare variables
+	
 	cout << "Enter cake type : ";
 	getline(cin, cakeType); // input cake type
 	cout << "Enter length of pan (in inches): ";
@@ -54,10 +55,10 @@ int main()
 	cout << "---------------------------------------------" << endl;
 	cout << setw(12) << left << "Small Slice";
 	cout << setw(20) << right << panArea;
-	cout << setw(10) << "RM " << setprecision(2) << smallPrice << endl;
+	cout << setw(10) << "RM " << fixed << setprecision(2) << smallPrice << endl;
 	cout << setw(12) << left << "Big Slice";
 	cout << setw(20) << right << bigSlice;
-	cout << setw(10) << "RM " << setprecision(2) << bigPrice << endl;
+	cout << setw(10) << "RM " << fixed << setprecision(2) << bigPrice << endl;
 
 	return 0;
 }
