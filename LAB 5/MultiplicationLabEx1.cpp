@@ -44,7 +44,7 @@ int main()
 
 		if (!correctAnswer)
 		{
-			cout << "The correct answer is: " << actualAnswer << endl;
+			cout << "The correct answer is " << actualAnswer << endl;
 		}
 
 		// Ask user to continue answering question
