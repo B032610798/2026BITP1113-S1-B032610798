@@ -8,7 +8,7 @@ int main()
 	int number1, number2, userAnswer, actualAnswer; // Declare variables
 	char choice; // Declare variable
 
-	do // Start repetition
+	do
 	{
 		// Create a random question
 		srand(time(0)); // Initialize a random number generator
@@ -17,23 +17,42 @@ int main()
 		number1 = rand() % 10 + 1;
 		number2 = rand() % 10 + 1;
 
-		// Display question and read the answer from user
-		cout << "\nWhat is the answer of ";
-		cout << number1 << " X " << number2 << "? : ";
-		cin >> userAnswer;
+		// declare variable to count number of attempts
+		int count = 0;
+		bool correctAnswer = false;
 
-		// Compare answers
-		actualAnswer = number1 * number2;
-		if (userAnswer == actualAnswer)
-			cout << "Congratulation" << endl;
-		else
-			cout << "The correct answer is " << actualAnswer << endl;
+		while (count < 2 && !correctAnswer)
+		{
+			// Display question and read the answer from user
+			cout << "What is the answer of ";
+			cout << number1 << " X " << number2 << "? : ";
+			cin >> userAnswer;
+
+			// Compare answers
+			actualAnswer = number1 * number2;
+			if (userAnswer == actualAnswer)
+			{
+				cout << "Congratulation" << endl;
+				correctAnswer = true;
+			}
+			else
+			{
+				cout << "That's not the answer." << endl;
+				count++;
+			}
+		}
+
+		if (!correctAnswer)
+		{
+			cout << "The correct answer is: " << actualAnswer << endl;
+		}
 
 		// Ask user to continue answering question
 		cout << "Do you want to continue? (Y/N): ";
 		cin >> choice;
-	}
-	while (choice == 'Y'); // End repetition
+		cout << endl;
+	} 
+	while (choice == 'Y');
 
 	return 0;
 }
