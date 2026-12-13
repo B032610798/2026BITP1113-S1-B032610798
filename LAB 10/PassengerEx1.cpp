@@ -145,23 +145,19 @@ void viewBus(int vB[], string vDay[])
 // for all buses in a week.
 void viewAll(int vA[][DAY], string bA[], string dA[])
 {
-	int totalPassenger = 0;
 	cout << "Number of Passenger: Bus X Day\n";
 
 	for (int i = 0; i < BUS; i++)
 	{
-		int totalBus = 0;
 		cout << "Plate Number: " << bA[i] << endl; // Display plate number
 		
 		for (int j = 0; j < DAY; j++)
 		{
 			// Display day and number of passengers
 			cout << dA[j] << ": " << vA[i][j] << " passengers\n"; 
-			totalBus += vA[i][j]; 
 		}
 
-		cout << "Total passengers in a week is " << totalBus << endl << endl;
-		totalPassenger += totalBus; 
+		cout << endl;
 	}
-	cout << "Total passengers for all buses in a week is " << totalPassenger << endl << endl;
+	cout << endl;
 }
